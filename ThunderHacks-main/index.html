@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UniLink — University Innovation Network</title>
+  <meta
+    name="description"
+    content="A university-exclusive skill-based collaboration network for startups, research, and projects."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="site-bg-orb orb-1"></div>
+  <div class="site-bg-orb orb-2"></div>
+  <div class="site-bg-grid"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <div class="brand-mark">U</div>
+        <div class="brand-copy">
+          <h1>UniLink</h1>
+          <p>University innovation network</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <button class="nav-btn active" data-view="find-collaborations">Find Collaborations</button>
+        <button class="nav-btn" data-view="my-projects">My Projects</button>
+        <button class="nav-btn" data-view="profile">Profile</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="secondary-btn topbar-logout-btn hidden" id="topbarLogoutBtn" type="button">
+          Log Out
+        </button>
+        <button class="notification-btn" id="notificationToggle" aria-label="Open notifications">
+          <span class="notification-icon">🔔</span>
+          <span class="notification-count" id="notificationCount">0</span>
+        </button>
+      </div>
+    </header>
+
+    <aside class="notifications-panel" id="notificationsPanel" aria-hidden="true">
+      <div class="notifications-header">
+        <div>
+          <h2>Notifications</h2>
+          <p>Invites, acceptances, and collaboration activity.</p>
+        </div>
+        <button class="panel-close-btn" id="closeNotifications" aria-label="Close notifications">✕</button>
+      </div>
+
+      <div class="notifications-list" id="notificationsList">
+        <div class="empty-state compact">
+          <div class="empty-icon">🔔</div>
+          <h3>No notifications yet</h3>
+          <p>Updates from within the platform will appear here.</p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="notifications-backdrop" id="notificationsBackdrop"></div>
+
+    <main class="main-stage">
+      <!-- FIND COLLABORATIONS -->
+      <section class="app-view active" id="find-collaborations-view">
+        <div class="hero-banner">
+          <div class="hero-copy">
+            <span class="eyebrow">Skill-based collaboration network</span>
+            <h2>Find the exact people your idea needs.</h2>
+            <p>
+              A university-exclusive platform for startups, research, and ambitious builds.
+              Discover collaborators through skills, profile relevance, and project fit.
+            </p>
+          </div>
+
+          <div class="hero-stat-row">
+            <div class="hero-stat-card">
+              <span class="stat-number" id="totalStudentsStat">0</span>
+              <span class="stat-label">Students</span>
+            </div>
+            <div class="hero-stat-card">
+              <span class="stat-number" id="totalProjectsStat">0</span>
+              <span class="stat-label">Projects</span>
+            </div>
+            <div class="hero-stat-card">
+              <span class="stat-number" id="totalSkillsStat">0</span>
+              <span class="stat-label">Unique Skills</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-card main-feature-card">
+          <div class="section-heading-row">
+            <div>
+              <span class="section-kicker">AI Matcher</span>
+              <h3>AI teammate matcher for your active project direction</h3>
+              <p>
+                Ranked using skill overlap, project context, profile signals, and likely role fit.
+              </p>
+            </div>
+          </div>
+
+          <div class="recommended-row" id="recommendedRow">
+            <div class="loading-card">Loading recommendations...</div>
+          </div>
+        </div>
+
+        <div class="content-card discover-card">
+          <div class="section-heading-row discover-top-row">
+            <div>
+              <span class="section-kicker">Discover</span>
+              <h3>Search students by skills, keywords, and technical strengths</h3>
+              <p>
+                Search terms like React, AI, cybersecurity, robotics, Figma, research, or full stack.
+              </p>
+            </div>
+
+            <div class="search-block">
+              <div class="search-input-wrap">
+                <span class="search-icon">⌕</span>
+                <input
+                  type="text"
+                  id="studentSearchInput"
+                  name="student-search"
+                  placeholder="Search students by skills or profile keywords..."
+                  autocomplete="off"
+                  autocapitalize="off"
+                  autocorrect="off"
+                  spellcheck="false"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="results-meta-row">
+            <span id="resultsCountText">0 students shown</span>
+          </div>
+
+          <div class="student-grid" id="studentGrid">
+            <div class="loading-card">Loading student profiles...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MY PROJECTS -->
+      <section class="app-view" id="my-projects-view">
+        <div class="section-page-header">
+          <div>
+            <span class="section-kicker">Projects</span>
+            <h2>Build something worth joining</h2>
+            <p>
+              Create a project, define the vision, list the talent you need, and attract the right collaborators.
+            </p>
+          </div>
+        </div>
+
+        <div class="projects-layout">
+          <button class="project-create-tile" id="openCreateProjectModal" aria-label="Create a new project">
+            <span class="plus-symbol">+</span>
+            <span class="tile-title">Create New Project</span>
+            <span class="tile-subtitle">Start a startup, research effort, or technical build</span>
+          </button>
+
+          <div class="project-list-area">
+            <div class="section-heading-row inline-heading">
+              <div>
+                <h3>Your Projects</h3>
+                <p>Projects you create will appear here.</p>
+              </div>
+            </div>
+
+            <div class="project-list" id="projectList">
+              <div class="empty-state">
+                <div class="empty-icon">✦</div>
+                <h3>You have no projects yet</h3>
+                <p>Create your first project to begin attracting collaborators.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROFILE -->
+      <section class="app-view" id="profile-view">
+        <div class="section-page-header">
+          <div>
+            <span class="section-kicker">Profile</span>
+            <h2>Your innovation identity</h2>
+            <p>
+              Present your background, skills, and project presence with a sharp professional profile.
+            </p>
+          </div>
+        </div>
+
+        <div class="profile-layout">
+          <div class="profile-left-stack">
+            <aside class="profile-summary-card">
+              <button
+                id="profileSettingsBtn"
+                class="profile-settings-btn"
+                type="button"
+                aria-label="Profile settings"
+                aria-expanded="false"
+              >
+                ⋮
+              </button>
+
+              <div id="profileSettingsMenu" class="profile-settings-menu hidden">
+                <button type="button" id="editProfileBtn" class="settings-menu-item">
+                  Edit Profile
+                </button>
+                <button type="button" id="authLogoutBtn" class="settings-menu-item danger">
+                  Log Out
+                </button>
+              </div>
+
+              <div class="profile-summary-top">
+                <div class="profile-avatar-large" id="profileAvatarLarge">U</div>
+                <div>
+                  <h3 id="profileName">Student Name</h3>
+                  <p id="profileProgram">Program</p>
+                </div>
+              </div>
+
+              <div class="profile-meta-block">
+                <span class="meta-label">Student ID</span>
+                <span class="meta-value" id="profileStudentId">-</span>
+              </div>
+
+              <div class="profile-meta-block">
+                <span class="meta-label">About</span>
+                <p class="profile-bio-text" id="profileBio">
+                  Your description will appear here.
+                </p>
+              </div>
+            </aside>
+
+            <div class="profile-social-card" id="profileSocialCard">
+              <span class="meta-label">Links</span>
+
+              <div class="profile-social-grid">
+                <a
+                  id="profileLinkedinLink"
+                  class="social-icon-link disabled"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                >
+                  <span class="social-icon-svg">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M6.94 8.5H3.56V20h3.38V8.5ZM5.25 3A2.02 2.02 0 0 0 3.2 5.02c0 1.1.9 2 2.02 2a2.01 2.01 0 0 0 .03-4.02ZM20.8 13.02c0-3.46-1.84-5.07-4.3-5.07-1.98 0-2.87 1.1-3.37 1.86V8.5H9.75c.04.87 0 11.5 0 11.5h3.38v-6.42c0-.34.02-.67.12-.91.27-.67.87-1.37 1.88-1.37 1.32 0 1.86 1 1.86 2.47V20H20.8v-6.98Z"/>
+                    </svg>
+                  </span>
+                </a>
+
+                <a
+                  id="profileGithubLink"
+                  class="social-icon-link disabled"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                >
+                  <span class="social-icon-svg">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 .5C5.65.5.5 5.67.5 12.05c0 5.1 3.3 9.43 7.88 10.96.58.1.79-.26.79-.57 0-.28-.01-1.2-.02-2.18-3.2.7-3.88-1.37-3.88-1.37-.52-1.34-1.28-1.7-1.28-1.7-1.04-.72.08-.71.08-.71 1.15.08 1.75 1.19 1.75 1.19 1.02 1.76 2.68 1.25 3.34.96.1-.75.4-1.25.72-1.54-2.56-.29-5.24-1.29-5.24-5.73 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.47.11-3.06 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.78 0c2.2-1.5 3.17-1.18 3.17-1.18.62 1.59.23 2.77.11 3.06.74.81 1.18 1.84 1.18 3.1 0 4.45-2.69 5.43-5.26 5.72.41.36.77 1.06.77 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.57A11.57 11.57 0 0 0 23.5 12.05C23.5 5.67 18.35.5 12 .5Z"/>
+                    </svg>
+                  </span>
+                </a>
+
+                <a
+                  id="profilePortfolioLink"
+                  class="social-icon-link disabled"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Portfolio"
+                >
+                  <span class="social-icon-svg">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M9 3.5h6a2.5 2.5 0 0 1 2.5 2.5V7H21a1.5 1.5 0 0 1 1.5 1.5v9A2.5 2.5 0 0 1 20 20H4a2.5 2.5 0 0 1-2.5-2.5v-9A1.5 1.5 0 0 1 3 7h3.5V6A2.5 2.5 0 0 1 9 3.5Zm0 2A.5.5 0 0 0 8.5 6V7h7V6a.5.5 0 0 0-.5-.5H9Zm11.5 6.25-6.65 2.16a6.4 6.4 0 0 1-3.7 0L3.5 11.75v5.75c0 .28.22.5.5.5h16a.5.5 0 0 0 .5-.5v-5.75Z"/>
+                    </svg>
+                  </span>
+                </a>
+
+                <a
+                  id="profileInstagramLink"
+                  class="social-icon-link disabled"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                >
+                  <span class="social-icon-svg">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M7 2.5h10A4.5 4.5 0 0 1 21.5 7v10a4.5 4.5 0 0 1-4.5 4.5H7A4.5 4.5 0 0 1 2.5 17V7A4.5 4.5 0 0 1 7 2.5Zm0 2A2.5 2.5 0 0 0 4.5 7v10A2.5 2.5 0 0 0 7 19.5h10a2.5 2.5 0 0 0 2.5-2.5V7A2.5 2.5 0 0 0 17 4.5H7Zm10.25 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/>
+                    </svg>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-detail-stack">
+            <div class="content-card">
+              <div class="section-heading-row inline-heading">
+                <div>
+                  <h3>Skills</h3>
+                  <p>Your strongest collaboration signals.</p>
+                </div>
+              </div>
+
+              <div class="skill-tag-wrap" id="profileSkillsWrap">
+                <p class="placeholder-inline-text">You have not added any skills</p>
+              </div>
+            </div>
+
+            <div class="content-card">
+              <div class="section-heading-row inline-heading">
+                <div>
+                  <h3>Projects</h3>
+                  <p>Projects associated with your profile.</p>
+                </div>
+              </div>
+
+              <div class="profile-projects-wrap" id="profileProjectsWrap">
+                <p class="placeholder-inline-text">You have no projects yet</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- PROFILE MODAL -->
+  <div class="modal-shell" id="profileModal">
+    <div class="modal-backdrop" data-close-modal="profileModal"></div>
+
+    <div class="modal-card modal-card-profile">
+      <button class="modal-close-btn" data-close-modal="profileModal" aria-label="Close profile view">✕</button>
+
+      <div class="full-profile-head">
+        <div class="full-profile-identity">
+          <div class="profile-avatar-xl" id="modalProfileAvatar">U</div>
+          <div>
+            <h2 id="modalProfileName">Student Name</h2>
+            <p id="modalProfileProgram">Program</p>
+          </div>
+        </div>
+
+        <button class="invite-btn invite-btn-lg" id="modalInviteBtn">Invite to Collaborate</button>
+      </div>
+
+      <div class="full-profile-body">
+        <div class="full-profile-section">
+          <span class="meta-label">About</span>
+          <p id="modalProfileBio">Full student description will appear here.</p>
+        </div>
+
+        <div class="full-profile-section">
+          <span class="meta-label">Skills</span>
+          <div class="skill-tag-wrap" id="modalProfileSkills"></div>
+        </div>
+
+        <div class="full-profile-section">
+          <span class="meta-label">Projects</span>
+          <div id="modalProfileProjects"></div>
+        </div>
+
+        <div class="full-profile-section">
+          <span class="meta-label">Links</span>
+          <div class="profile-links" id="modalProfileLinks"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CREATE PROJECT MODAL -->
+  <div class="modal-shell" id="createProjectModal">
+    <div class="modal-backdrop" data-close-modal="createProjectModal"></div>
+
+    <div class="modal-card modal-card-project">
+      <button class="modal-close-btn" data-close-modal="createProjectModal" aria-label="Close project creation">✕</button>
+
+      <div class="modal-header-block">
+        <span class="section-kicker">Create Project</span>
+        <h2>Turn your idea into a collaboration magnet</h2>
+        <p>
+          Define the concept clearly and list the exact talent you want so the right collaborators can match with it.
+        </p>
+      </div>
+
+      <form id="createProjectForm" class="project-form">
+        <div class="form-grid">
+          <label class="form-field full-span">
+            <span>Project Title</span>
+            <input type="text" id="projectTitle" required placeholder="Ex: AI-powered startup validation tool" />
+          </label>
+
+          <label class="form-field full-span">
+            <span>Description</span>
+            <textarea
+              id="projectDescription"
+              rows="5"
+              required
+              placeholder="Describe the idea, purpose, users, and why it matters..."
+            ></textarea>
+          </label>
+
+          <label class="form-field">
+            <span>Project Type</span>
+            <select id="projectType" required>
+              <option value="">Select type</option>
+              <option value="Startup">Startup</option>
+              <option value="Research">Research</option>
+              <option value="Academic Project">Academic Project</option>
+              <option value="Hackathon">Hackathon</option>
+            </select>
+          </label>
+
+          <label class="form-field">
+            <span>Stage</span>
+            <select id="projectStage" required>
+              <option value="">Select stage</option>
+              <option value="Idea Stage">Idea Stage</option>
+              <option value="Planning">Planning</option>
+              <option value="Building MVP">Building MVP</option>
+              <option value="Testing">Testing</option>
+              <option value="Scaling">Scaling</option>
+            </select>
+          </label>
+
+          <label class="form-field full-span">
+            <span>Skills Required</span>
+            <input
+              type="text"
+              id="projectSkills"
+              name="project-skills"
+              placeholder="Type a skill and press Enter"
+              autocomplete="off"
+              autocapitalize="off"
+              autocorrect="off"
+              spellcheck="false"
+            />
+          </label>
+
+          <label class="form-field">
+            <span>Collaboration Mode</span>
+            <select id="projectMode" required>
+              <option value="">Select mode</option>
+              <option value="Remote">Remote</option>
+              <option value="Hybrid">Hybrid</option>
+              <option value="In Person">In Person</option>
+            </select>
+          </label>
+
+          <label class="form-field">
+            <span>Time Commitment</span>
+            <select id="projectCommitment" required>
+              <option value="">Select commitment</option>
+              <option value="Low">Low</option>
+              <option value="Moderate">Moderate</option>
+              <option value="High">High</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="secondary-btn" data-close-modal="createProjectModal">Cancel</button>
+          <button type="submit" class="primary-btn">Create Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="./script.js"></script>
+</body>
+</html>
