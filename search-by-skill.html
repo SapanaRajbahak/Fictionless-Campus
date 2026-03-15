@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>University Innovation Network | Search Students by Skill</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="search-skill">
+  <div id="site-header"></div>
+  <main class="shell">
+    <section class="card">
+      <h1 style="font-family:'Space Grotesk',sans-serif;">Search Students by Skill</h1>
+      <p class="muted">Core matching flow for the demo.</p>
+      <form id="skill-search-form" class="form-grid" style="max-width:520px;">
+        <label>Skill Query</label>
+        <input name="skill" placeholder="Try: Python, React, CAD">
+        <button class="btn btn-primary" type="submit">Search</button>
+      </form>
+      <div id="invite-feedback" style="margin-top:0.8rem;"></div>
+    </section>
+
+    <section style="margin-top:1rem;" class="row cols-3" id="search-results"></section>
+  </main>
+  <div id="site-footer"></div>
+
+  <script src="data/mockData.js"></script>
+  <script src="js/mockBackend.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/app-pages.js"></script>
+</body>
+</html>

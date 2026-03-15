@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>University Innovation Network | Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="dashboard">
+  <div id="site-header"></div>
+  <main class="shell">
+    <section class="hero">
+      <h1>Innovation Dashboard</h1>
+      <p>A polished command center for student collaboration: profiles, project teams, invitations, and skill matching.</p>
+    </section>
+
+    <section style="margin-top:1rem;" class="row cols-3" id="dashboard-metrics"></section>
+
+    <section style="margin-top:1rem;" class="row cols-2">
+      <article class="card">
+        <h2>Event Hosting</h2>
+        <div id="event-hosting"></div>
+      </article>
+      <article class="card">
+        <h2>Public Invitations</h2>
+        <p class="muted">Open calls from student project owners.</p>
+      </article>
+    </section>
+
+    <section style="margin-top:1rem;" class="card">
+      <h2>Messaging</h2>
+      <div id="messaging-placeholder"></div>
+    </section>
+
+    <section style="margin-top:1rem;" class="row cols-2" id="public-invitations"></section>
+  </main>
+  <div id="site-footer"></div>
+
+  <script src="data/mockData.js"></script>
+  <script src="js/mockBackend.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/app-pages.js"></script>
+</body>
+</html>

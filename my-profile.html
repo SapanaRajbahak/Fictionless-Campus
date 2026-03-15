@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>University Innovation Network | My Profile</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="my-profile">
+  <div id="site-header"></div>
+  <main class="shell">
+    <section id="active-user-banner" style="margin-bottom:1rem;"></section>
+    <section class="card" style="max-width:860px;margin:0 auto;">
+      <h1 style="font-family:'Space Grotesk',sans-serif;">My Profile</h1>
+      <form id="my-profile-form" class="form-grid">
+        <label>Name</label>
+        <input name="name" required>
+
+        <label>Major</label>
+        <input name="major" required>
+
+        <label>Bio</label>
+        <textarea name="bio"></textarea>
+
+        <label>Skills (comma separated)</label>
+        <input name="skills" required>
+
+        <label>Portfolio</label>
+        <input name="portfolio">
+
+        <label>GitHub</label>
+        <input name="github">
+
+        <label>LinkedIn</label>
+        <input name="linkedin">
+
+        <button class="btn btn-primary" type="submit">Update Profile</button>
+      </form>
+      <div id="my-profile-feedback" style="margin-top:0.8rem;"></div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+
+  <script src="data/mockData.js"></script>
+  <script src="js/mockBackend.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/app-pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>University Innovation Network | My Projects</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="my-projects">
+  <div id="site-header"></div>
+  <main class="shell">
+    <section class="card">
+      <h1 style="font-family:'Space Grotesk',sans-serif;">My Projects</h1>
+      <p class="muted">Define your project requirements to power collaborator recommendations.</p>
+      <form id="create-project-form" class="form-grid">
+        <label>Project Title</label>
+        <input name="title" required placeholder="e.g., Smart Campus Safety">
+
+        <label>Description</label>
+        <textarea name="description" required placeholder="What are you building and why?"></textarea>
+
+        <label>Required Skills (comma separated)</label>
+        <input name="requiredSkills" required placeholder="React, Python, CAD">
+
+        <button class="btn btn-primary" type="submit">Create Project</button>
+      </form>
+      <div id="project-feedback" style="margin-top:0.8rem;"></div>
+    </section>
+
+    <section style="margin-top:1rem;" class="row cols-2" id="my-projects-list"></section>
+  </main>
+  <div id="site-footer"></div>
+
+  <script src="data/mockData.js"></script>
+  <script src="js/mockBackend.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/app-pages.js"></script>
+</body>
+</html>

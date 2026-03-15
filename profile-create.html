@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>University Innovation Network | Profile Creation</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="profile-create">
+  <div id="site-header"></div>
+  <main class="shell">
+    <section class="card" style="max-width:860px;margin:0 auto;">
+      <h1 style="font-family:'Space Grotesk',sans-serif;">Create Student Profile</h1>
+      <p class="muted">This page powers the first demo step: profile creation with skill tags.</p>
+      <form id="create-profile-form" class="form-grid">
+        <label>Name</label>
+        <input name="name" required placeholder="Your full name">
+
+        <label>Major</label>
+        <input name="major" required placeholder="e.g., Computer Science">
+
+        <label>Bio</label>
+        <textarea name="bio" placeholder="Tell collaborators what you're building."></textarea>
+
+        <label>Skills (comma separated)</label>
+        <input name="skills" required placeholder="React, Python, Product Management">
+
+        <label>Portfolio</label>
+        <input name="portfolio" placeholder="https://...">
+
+        <label>GitHub</label>
+        <input name="github" placeholder="https://github.com/...">
+
+        <label>LinkedIn</label>
+        <input name="linkedin" placeholder="https://linkedin.com/in/...">
+
+        <button class="btn btn-primary" type="submit">Create Profile</button>
+      </form>
+      <div id="form-feedback" style="margin-top:0.8rem;"></div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+
+  <script src="data/mockData.js"></script>
+  <script src="js/mockBackend.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/app-pages.js"></script>
+</body>
+</html>
