@@ -11,10 +11,19 @@
   <main class="shell">
     <section class="hero">
       <h1>Recommended Collaborators</h1>
-      <p>Killer feature: list project requirements and get best-fit students sorted by matching skill count.</p>
-      <div style="max-width:420px;">
+      <p>AI Team Builder ranks students by skill fit, interest overlap, and availability to help you assemble a stronger team fast.</p>
+      <div style="max-width:420px;display:grid;gap:0.8rem;">
         <label for="project-selector">Select Project</label>
         <select id="project-selector"></select>
+        <label for="recommendation-role-selector">Role To Invite For</label>
+        <select id="recommendation-role-selector">
+          <option value="">Choose role</option>
+          <option value="Frontend Developer">Frontend Developer</option>
+          <option value="ML Engineer">ML Engineer</option>
+          <option value="Designer">Designer</option>
+          <option value="Business Lead">Business Lead</option>
+          <option value="Research Assistant">Research Assistant</option>
+        </select>
       </div>
     </section>
 

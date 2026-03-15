@@ -6,11 +6,13 @@ A skill-based collaboration platform for university innovation where students di
 
 - Multi-page UI skeleton with modern dashboard layout and profile cards
 - Skill tags and skill-based student search
+- Search filtering by skill, major, and availability
 - Invitation workflow (send, accept, decline)
 - My Projects page to define required skills
 - Recommended Collaborators killer feature based on skill matching
 - Optional messaging placeholder
 - Dummy backend (mock data + localStorage persistence)
+- Thesis, research, startup, and hackathon collaboration scenarios
 
 ## Pages
 
@@ -57,7 +59,7 @@ In `js/mockBackend.js`:
 
 1. Open `profile-create.html` and create a new student profile.
 2. Go to `my-projects.html` and create a project with required skills.
-3. Open `search-by-skill.html` and search for matching students.
+3. Open `search-by-skill.html` and search/filter for matching students.
 4. Send invitations from search or profile cards.
 5. Open `invitations.html` to accept/decline incoming invites.
 6. Open `recommended-collaborators.html` and select a project to see ranked matches.

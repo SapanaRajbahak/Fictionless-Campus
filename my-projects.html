@@ -19,6 +19,14 @@
         <label>Description</label>
         <textarea name="description" required placeholder="What are you building and why?"></textarea>
 
+        <label>Opportunity Type</label>
+        <select name="opportunityType" required>
+          <option value="startup">Startup Collaboration</option>
+          <option value="research">Research Opportunity</option>
+          <option value="hackathon">Hackathon Team Request</option>
+          <option value="final project">Final Project / Thesis</option>
+        </select>
+
         <label>Required Skills (comma separated)</label>
         <input name="requiredSkills" required placeholder="React, Python, CAD">
 

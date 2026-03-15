@@ -18,11 +18,22 @@
       })
       .join("");
 
+    const roleOptionsHtml = [
+      "Frontend Developer",
+      "ML Engineer",
+      "Designer",
+      "Business Lead",
+      "Research Assistant"
+    ].map(function (role) {
+      return '<option value="' + safeText(role) + '">' + safeText(role) + "</option>";
+    }).join("");
+
     return (
       '<article class="card">' +
       "<h3>" + safeText(student.name) + "</h3>" +
       '<p class="muted">' + safeText(student.major) + "</p>" +
       "<p>" + safeText(student.bio) + "</p>" +
+      '<p class="muted">Availability: <strong>' + safeText(student.availability || 72) + '%</strong></p>' +
       '<div class="tag-list">' +
       student.skills.map(function (skill) {
         return '<span class="tag">' + safeText(skill) + "</span>";
@@ -32,6 +43,7 @@
       (showInvite
         ? '<div style="display:flex;gap:0.45rem;margin-top:0.8rem;align-items:center;">' +
           '<select data-target-student="' + safeText(student.studentId) + '" class="invite-project-select"><option value="">Choose project</option>' + optionsHtml + '</select>' +
+          '<select data-role-student="' + safeText(student.studentId) + '" class="invite-role-select"><option value="">Choose role</option>' + roleOptionsHtml + '</select>' +
           '<button class="btn btn-primary invite-btn" data-target-student="' + safeText(student.studentId) + '">Invite</button>' +
           "</div>"
         : "") +
@@ -42,11 +54,62 @@
   function renderLandingPage() {
     const students = window.UINBackend.getAllStudents();
     const projects = window.UINBackend.getAllProjects();
+    const highlights = [
+      {
+        title: "Skill-Matching Engine",
+        text: "Match project requirements to student skills so founders, researchers, and builders can discover each other quickly.",
+        icon: "SM"
+      },
+      {
+        title: "Thesis And Final Projects",
+        text: "Students can broadcast research, thesis, and final project needs without going class to class.",
+        icon: "TP"
+      },
+      {
+        title: "Hackathon Teaming",
+        text: "Form fast, balanced hackathon and startup teams with searchable skills and direct invitations.",
+        icon: "HT"
+      }
+    ];
+    const pathways = [
+      {
+        title: "Startup Builders",
+        text: "Find technical, product, and business collaborators for student ventures."
+      },
+      {
+        title: "Researchers",
+        text: "Reach a larger pool of students for labs, thesis work, and research assistants."
+      },
+      {
+        title: "Hackathon Teams",
+        text: "Assemble designers, developers, and specialists around a project idea in minutes."
+      }
+    ];
+    const features = [
+      "Profile system with skill tags",
+      "Search filtering by skill and major",
+      "Direct invitations to collaborators",
+      "My Projects for listing requirements",
+      "Recommended collaborators page",
+      "Messaging, event hosting, and public invitations placeholders"
+    ];
 
     document.getElementById("landing-stats").innerHTML =
       '<div class="card metric"><span>Students</span><strong>' + students.length + "</strong></div>" +
       '<div class="card metric"><span>Projects</span><strong>' + projects.length + "</strong></div>" +
       '<div class="card metric"><span>Skill Tags</span><strong>' + window.UINData.skillCatalog.length + "</strong></div>";
+
+    document.getElementById("landing-highlights").innerHTML = highlights.map(function (item) {
+      return '<article class="card"><div class="feature-icon">' + safeText(item.icon) + '</div><h3>' + safeText(item.title) + '</h3><p>' + safeText(item.text) + '</p></article>';
+    }).join("");
+
+    document.getElementById("pathway-cards").innerHTML = pathways.map(function (item) {
+      return '<article class="card subtle-panel"><h3>' + safeText(item.title) + '</h3><p>' + safeText(item.text) + '</p></article>';
+    }).join("");
+
+    document.getElementById("feature-cards").innerHTML = features.map(function (item, index) {
+      return '<article class="card"><div class="feature-icon">0' + safeText(index + 1) + '</div><p>' + safeText(item) + '</p></article>';
+    }).join("");
 
     const spotlight = students.slice(0, 3).map(function (student) {
       return '<div class="card"><h3>' + safeText(student.name) + '</h3><p class="muted">' + safeText(student.major) + '</p><div class="tag-list">' + student.skills.slice(0, 4).map(function (skill) {
@@ -62,6 +125,7 @@
     const projects = window.UINBackend.getAllProjects();
     const currentId = window.UINApp.appState.getCurrentStudentId();
     const invitations = window.UINBackend.getInvitationsForStudent(currentId);
+    const feed = window.UINBackend.getInnovationFeed();
 
     document.getElementById("dashboard-metrics").innerHTML =
       '<div class="card metric"><span>Total Students</span><strong>' + students.length + "</strong></div>" +
@@ -80,6 +144,12 @@
           return '<span class="tag">' + safeText(skill) + '</span>';
         }).join("") + '</div><p class="muted" style="margin-top:0.7rem;">Open public invitation from ' + safeText(window.UINApp.studentNameById(project.ownerStudentId)) + "</p></div>";
       }).join("");
+
+    document.getElementById("innovation-feed").innerHTML = feed.map(function (project) {
+      return '<article class="card"><p class="muted">' + safeText(project.opportunityType) + ' opportunity</p><h3>' + safeText(project.title) + '</h3><p>' + safeText(project.description) + '</p><div class="tag-list">' + project.requiredSkills.map(function (skill) {
+        return '<span class="tag">' + safeText(skill) + '</span>';
+      }).join("") + '</div><p class="muted" style="margin-top:0.8rem;">Owner: ' + safeText(project.ownerName) + ' | Newest first</p></article>';
+    }).join("");
   }
 
   function renderProfileCreationPage() {
@@ -170,15 +240,22 @@
       button.addEventListener("click", function () {
         const targetStudent = button.getAttribute("data-target-student");
         const select = document.querySelector('select[data-target-student="' + targetStudent + '"]');
+        const roleSelect = document.querySelector('select[data-role-student="' + targetStudent + '"]');
         const projectId = select ? select.value : "";
+        const roleRequested = roleSelect ? roleSelect.value : "";
 
         if (!projectId) {
           window.UINApp.showMessage("invite-feedback", "Choose a project before sending an invitation.", "error");
           return;
         }
 
-        window.UINBackend.sendInvitation(currentId, targetStudent, projectId);
-        window.UINApp.showMessage("invite-feedback", "Invitation sent to <strong>" + safeText(window.UINApp.studentNameById(targetStudent)) + "</strong>.", "success");
+        if (!roleRequested) {
+          window.UINApp.showMessage("invite-feedback", "Choose a requested role before sending an invitation.", "error");
+          return;
+        }
+
+        window.UINBackend.sendInvitation(currentId, targetStudent, projectId, roleRequested);
+        window.UINApp.showMessage("invite-feedback", "Invitation sent to <strong>" + safeText(window.UINApp.studentNameById(targetStudent)) + "</strong> for the <strong>" + safeText(roleRequested) + "</strong> role.", "success");
       });
     });
   }
@@ -187,11 +264,25 @@
     const form = document.getElementById("skill-search-form");
     const currentId = window.UINApp.appState.getCurrentStudentId();
     const ownProjects = window.UINBackend.getProjectsByOwner(currentId);
+    const allStudents = window.UINBackend.getAllStudents();
+    const majorSelect = form.elements.major;
+    const majors = Array.from(new Set(allStudents.map(function (student) {
+      return student.major;
+    }).filter(Boolean))).sort();
 
-    function renderResults(skill) {
+    majorSelect.innerHTML += majors.map(function (major) {
+      return '<option value="' + safeText(major) + '">' + safeText(major) + '</option>';
+    }).join("");
+
+    function renderResults(skill, major, minAvailability) {
       const students = window.UINBackend.searchStudentsBySkill(skill).filter(function (student) {
-        return student.studentId !== currentId;
+        const majorMatches = !major || student.major === major;
+        const availabilityMatches = Number(student.availability || 0) >= Number(minAvailability || 0);
+        return student.studentId !== currentId && majorMatches && availabilityMatches;
       });
+
+      document.getElementById("search-summary").innerHTML = '<div class="notice">Found <strong>' + safeText(students.length) + '</strong> students for skill query <strong>' + safeText(skill || 'All skills') + '</strong>' + (major ? ' in <strong>' + safeText(major) + '</strong>' : '') + '.</div>';
+
       document.getElementById("search-results").innerHTML = students.length
         ? students.map(function (student) {
             return renderStudentCard(student, ownProjects, true);
@@ -204,10 +295,12 @@
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       const skill = form.elements.skill.value;
-      renderResults(skill);
+      const major = form.elements.major.value;
+      const availability = form.elements.availability.value;
+      renderResults(skill, major, availability);
     });
 
-    renderResults("");
+    renderResults("", "", 0);
   }
 
   function renderFindCollaborationsPage() {
@@ -246,7 +339,7 @@
 
             return '<article class="card"><h3>' + safeText(window.UINApp.projectNameById(invitation.projectId)) + '</h3><p class="muted">' +
               (incoming ? 'From: ' + safeText(window.UINApp.studentNameById(invitation.fromStudentId)) : 'To: ' + safeText(window.UINApp.studentNameById(invitation.toStudentId))) +
-              '</p><p>Status: <strong>' + safeText(invitation.status) + '</strong></p><div style="display:flex;gap:0.5rem;">' + actionButtons + '</div></article>';
+              '</p><p>Requested role: <strong>' + safeText(invitation.roleRequested || 'Collaborator') + '</strong></p><p>Status: <strong>' + safeText(invitation.status) + '</strong></p><div style="display:flex;gap:0.5rem;">' + actionButtons + '</div></article>';
           }).join("")
         : '<div class="card"><p>No invitations yet.</p></div>';
 
@@ -273,13 +366,36 @@
     const currentId = window.UINApp.appState.getCurrentStudentId();
     const form = document.getElementById("create-project-form");
 
+    function analysisCard(project) {
+      const analysis = window.UINBackend.getTeamBalanceAnalysis(project.projectId);
+
+      if (!analysis) {
+        return "";
+      }
+
+      return '<div class="card subtle-panel" style="margin-top:0.9rem;">' +
+        '<h3>Team Balance Analyzer</h3>' +
+        '<p class="muted">Current team members: ' + analysis.teamMembers.map(function (member) {
+          return safeText(member.name);
+        }).join(', ') + '</p>' +
+        '<p><strong>Covered Skills</strong></p><div class="tag-list">' + (analysis.coveredSkills.length ? analysis.coveredSkills.map(function (skill) {
+          return '<span class="tag">' + safeText(skill) + '</span>';
+        }).join('') : '<span class="muted">None yet</span>') + '</div>' +
+        '<p style="margin-top:0.8rem;"><strong>Missing Skills</strong></p><div class="tag-list">' + (analysis.missingSkills.length ? analysis.missingSkills.map(function (skill) {
+          return '<span class="tag tag-warning">' + safeText(skill) + '</span>';
+        }).join('') : '<span class="muted">No critical gaps</span>') + '</div>' +
+        '<p style="margin-top:0.8rem;">Suggested next collaborator: <strong>' + safeText(analysis.suggestedNextCollaborator) + '</strong></p>' +
+        '<p class="muted">Suggested roles: ' + safeText(analysis.suggestedRoles.join(', ') || 'No additional recruiting needed') + '</p>' +
+        '</div>';
+    }
+
     function draw() {
       const ownProjects = window.UINBackend.getProjectsByOwner(currentId);
       document.getElementById("my-projects-list").innerHTML = ownProjects.length
         ? ownProjects.map(function (project) {
-            return '<article class="card"><h3>' + safeText(project.title) + '</h3><p>' + safeText(project.description) + '</p><div class="tag-list">' + project.requiredSkills.map(function (skill) {
+            return '<article class="card"><p class="muted">' + safeText(project.opportunityType) + ' opportunity</p><h3>' + safeText(project.title) + '</h3><p>' + safeText(project.description) + '</p><div class="tag-list">' + project.requiredSkills.map(function (skill) {
               return '<span class="tag">' + safeText(skill) + '</span>';
-            }).join("") + '</div><p style="margin-top:0.8rem;"><a class="btn btn-secondary" href="recommended-collaborators.html?projectId=' + safeText(project.projectId) + '">Find Recommended Collaborators</a></p></article>';
+            }).join("") + '</div><p style="margin-top:0.8rem;"><a class="btn btn-secondary" href="recommended-collaborators.html?projectId=' + safeText(project.projectId) + '">Find Recommended Collaborators</a></p>' + analysisCard(project) + '</article>';
           }).join("")
         : '<div class="card"><p>You have not created any projects yet.</p></div>';
     }
@@ -291,7 +407,8 @@
         ownerStudentId: currentId,
         title: data.get("title"),
         description: data.get("description"),
-        requiredSkills: window.UINApp.toSkillArray(data.get("requiredSkills"))
+        requiredSkills: window.UINApp.toSkillArray(data.get("requiredSkills")),
+        opportunityType: data.get("opportunityType")
       });
 
       form.reset();
@@ -306,6 +423,7 @@
     const currentId = window.UINApp.appState.getCurrentStudentId();
     const ownProjects = window.UINBackend.getProjectsByOwner(currentId);
     const select = document.getElementById("project-selector");
+    const roleSelect = document.getElementById("recommendation-role-selector");
 
     select.innerHTML = '<option value="">Select your project</option>' + ownProjects.map(function (project) {
       return '<option value="' + safeText(project.projectId) + '">' + safeText(project.title) + "</option>";
@@ -323,16 +441,16 @@
       }
 
       const project = window.UINBackend.getProjectById(projectId);
-      const results = window.UINBackend.getRecommendedCollaborators(projectId);
+      const results = window.UINBackend.getTeamRecommendations(projectId);
       document.getElementById("recommendation-context").innerHTML = project
         ? '<div class="notice">Requirements: ' + project.requiredSkills.map(function (skill) {
             return '<span class="tag" style="margin-right:0.35rem;">' + safeText(skill) + '</span>';
-          }).join("") + "</div>"
+          }).join("") + '<p style="margin-top:0.8rem;">AI Team Builder analyzes skills, interests, and availability to rank collaborators.</p></div>'
         : "";
 
       document.getElementById("recommendation-list").innerHTML = results.length
         ? results.map(function (entry) {
-            return '<article class="card"><h3>' + safeText(entry.student.name) + '</h3><p class="muted">Match score: <strong>' + entry.matchScore + '</strong></p><p>Matching skills:</p><div class="tag-list">' + entry.matchingSkills.map(function (skill) {
+            return '<article class="card"><h3>' + safeText(entry.student.name) + '</h3><p class="muted">' + safeText(entry.matchPercentage) + '% skill match | Readiness score: <strong>' + safeText(entry.collaborationReadinessScore) + '</strong></p><p>' + safeText(entry.explanation) + '</p><p class="muted">Interest overlap: ' + safeText(entry.interestMatch) + '% | Availability: ' + safeText(entry.availability) + '%</p><p>Matching skills:</p><div class="tag-list">' + entry.matchingSkills.map(function (skill) {
               return '<span class="tag">' + safeText(skill) + '</span>';
             }).join("") + '</div><p style="margin-top:0.8rem;"><button class="btn btn-primary rec-invite" data-student="' + safeText(entry.student.studentId) + '" data-project="' + safeText(projectId) + '">Invite This Collaborator</button></p></article>';
           }).join("")
@@ -343,8 +461,15 @@
         button.addEventListener("click", function () {
           const toStudent = button.getAttribute("data-student");
           const pid = button.getAttribute("data-project");
-          window.UINBackend.sendInvitation(currentId, toStudent, pid);
-          window.UINApp.showMessage("recommendation-feedback", "Invitation sent to <strong>" + safeText(window.UINApp.studentNameById(toStudent)) + "</strong>.", "success");
+          const roleRequested = roleSelect ? roleSelect.value : "";
+
+          if (!roleRequested) {
+            window.UINApp.showMessage("recommendation-feedback", "Choose a role before inviting a recommended collaborator.", "error");
+            return;
+          }
+
+          window.UINBackend.sendInvitation(currentId, toStudent, pid, roleRequested);
+          window.UINApp.showMessage("recommendation-feedback", "Invitation sent to <strong>" + safeText(window.UINApp.studentNameById(toStudent)) + "</strong> for the <strong>" + safeText(roleRequested) + "</strong> role.", "success");
         });
       });
     }

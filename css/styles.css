@@ -168,6 +168,19 @@ main {
   line-height: 1.6;
 }
 
+.feature-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #d4f4ef, #fff1cf);
+  color: var(--brand-deep);
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+}
+
 .tag-list {
   display: flex;
   flex-wrap: wrap;
@@ -181,6 +194,11 @@ main {
   background: #d4f4ef;
   color: #0c5f58;
   font-weight: 600;
+}
+
+.tag-warning {
+  background: #fff1cf;
+  color: #8e5a0a;
 }
 
 .form-grid {
@@ -260,6 +278,10 @@ textarea {
   background: #fff8eb;
   border-radius: 8px;
   color: #8e5a0a;
+}
+
+.subtle-panel {
+  background: linear-gradient(180deg, #fcfffe, #f3fbf8);
 }
 
 .footer {

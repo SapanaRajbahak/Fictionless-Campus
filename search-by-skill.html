@@ -11,12 +11,27 @@
   <main class="shell">
     <section class="card">
       <h1 style="font-family:'Space Grotesk',sans-serif;">Search Students by Skill</h1>
-      <p class="muted">Core matching flow for the demo.</p>
+      <p class="muted">Core matching flow for the demo with visible search filtering.</p>
       <form id="skill-search-form" class="form-grid" style="max-width:520px;">
         <label>Skill Query</label>
         <input name="skill" placeholder="Try: Python, React, CAD">
+
+        <label>Filter by Major</label>
+        <select name="major">
+          <option value="">All majors</option>
+        </select>
+
+        <label>Minimum Availability</label>
+        <select name="availability">
+          <option value="0">Any availability</option>
+          <option value="70">70% and above</option>
+          <option value="80">80% and above</option>
+          <option value="90">90% and above</option>
+        </select>
+
         <button class="btn btn-primary" type="submit">Search</button>
       </form>
+      <div id="search-summary" style="margin-top:0.8rem;"></div>
       <div id="invite-feedback" style="margin-top:0.8rem;"></div>
     </section>
 
